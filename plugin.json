@@ -1,0 +1,12 @@
+{
+  "name": "agy-which-gemi",
+  "displayName": "Which Gemi",
+  "version": "1.1.0",
+  "description": "根据当前选择的模型名称关键词自动切换 Antigravity 背景壁纸，内置 6 套模型专属壁纸（Neon / Argon / Carbon / Hydrogen / Opus / Sonnet）及立绘/纯背景一键切换，支持在侧边栏可视化自定义模型规则与本地壁纸。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Which Gemi 背景设置面板",
+    "查看当前检测到的模型与生效的背景规则",
+    "帮我切换为纯背景版或新增自定义模型壁纸规则"
+  ]
+}

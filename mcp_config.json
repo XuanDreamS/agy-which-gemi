@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "agy-which-gemi-host": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/plugin/mcp-host.js"
+      ],
+      "env": {
+        "AGY_WHICH_GEMI_PLUGIN_DATA": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

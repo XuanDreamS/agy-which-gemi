@@ -1,0 +1,12 @@
+{
+  "name": "agy-which-gemi",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Keyword-based dynamic model wallpaper switcher plugin for Antigravity",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

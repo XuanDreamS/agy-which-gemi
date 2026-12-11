@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Which Gemi 背景设置</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --card: #1a1d26;
+      --card-2: #222633;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #eef1f7;
+      --muted: #9aa3b2;
+      --accent: #8b5cf6;
+      --accent-hover: #a78bfa;
+      --danger: #ef4444;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --radius: 10px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --card-2: #f0f2f8;
+        --border: rgba(15, 23, 42, 0.1);
+        --text: #0f172a;
+        --muted: #64748b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { color: var(--ok); border-color: rgba(16, 185, 129, 0.35); }
+    .badge.warn { color: var(--warn); border-color: rgba(245, 158, 11, 0.35); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--card-2);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-weight: 600; margin-top: 2px; word-break: break-all; }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    label { color: var(--muted); font-size: 12px; }
+    input[type="text"], select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+    .range-val {
+      min-width: 44px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.danger { color: var(--danger); }
+    button.small { padding: 3px 7px; font-size: 11px; }
+    .rule-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .rule-card.is-matched {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+    .rule-card.is-preview {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.35);
+    }
+    .rule-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .rule-head input[type="text"] { flex: 1; min-width: 110px; font-weight: 600; }
+    .rule-body {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .thumb {
+      width: 92px;
+      height: 56px;
+      border-radius: 6px;
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 11px;
+      overflow: hidden;
+    }
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .style-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .style-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      background: #111827;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">
+      <span>Which Gemi</span>
+      <span id="cdpBadge" class="badge">检测中...</span>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text);">
+      <input type="checkbox" id="enabledToggle" />
+      启用背景切换
+    </label>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>实时匹配状态</span>
+      <button id="exitPreviewBtn" class="small" style="display:none;">退出预览</button>
+    </div>
+    <div class="status-grid">
+      <div class="stat-box">
+        <div class="stat-label">当前检测模型</div>
+        <div class="stat-val" id="activeModelVal">等待检测...</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">当前命中规则</div>
+        <div class="stat-val" id="matchedRuleVal">未命中</div>
+      </div>
+    </div>
+    <div class="style-bar">
+      <div class="style-info">
+        <span>壁纸风格：</span>
+        <span id="styleBadge" class="badge">角色立绘版</span>
+      </div>
+      <button id="toggleBgStyleBtn" class="primary small">一键切换纯背景版</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>模型关键词规则（自上而下优先匹配）</span>
+      <button id="addRuleBtn" class="primary small">+ 新增规则</button>
+    </div>
+    <div id="rulesList"></div>
+    <div class="hint">
+      提示：关键词支持多个（用英文或中文逗号分隔），默认忽略大小写包含匹配。比如模型名含 <code>Neon</code> 即命中 Neon 规则。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>全局外观与切换效果</span>
+      <button id="resetBtn" class="small danger">恢复默认</button>
+    </div>
+    <div class="row">
+      <label style="width:74px;">壁纸透明度</label>
+      <input type="range" id="opacityRange" min="0.05" max="1" step="0.01" />
+      <span class="range-val" id="opacityVal"></span>
+    </div>
+    <div class="row">
+      <label style="width:74px;">文字遮罩</label>
+      <input type="range" id="scrimRange" min="0" max="0.92" step="0.01" />
+      <span class="range-val" id="scrimVal"></span>
+    </div>
+    <div class="row">
+      <label style="width:74px;">高斯模糊</label>
+      <input type="range" id="blurRange" min="0" max="24" step="1" />
+      <span class="range-val" id="blurVal"></span>
+    </div>
+    <div class="row">
+      <label style="width:74px;">画面亮度</label>
+      <input type="range" id="brightnessRange" min="0.3" max="1.6" step="0.05" />
+      <span class="range-val" id="brightnessVal"></span>
+    </div>
+    <div class="row">
+      <label style="width:74px;">填充方式</label>
+      <select id="fitSelect" style="flex:1;">
+        <option value="cover">铺满裁剪 (cover)</option>
+        <option value="contain">完整显示 (contain)</option>
+        <option value="center">原始居中 (center)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label style="width:74px;">切换动效</label>
+      <select id="transitionSelect" style="flex:1;">
+        <option value="fade">淡入淡出</option>
+        <option value="zoom">缩放淡入</option>
+        <option value="instant">直接切换</option>
+      </select>
+    </div>
+    <div class="row">
+      <label style="width:74px;">渲染层级</label>
+      <select id="layerModeSelect" style="flex:1;">
+        <option value="backdrop">底层背景（推荐，文字更清晰）</option>
+        <option value="overlay">前景轻叠层（兼容全不透明主题）</option>
+      </select>
+    </div>
+    <div class="row">
+      <label style="width:74px;">无匹配兜底</label>
+      <select id="fallbackSelect" style="flex:1;">
+        <option value="none">不显示壁纸（保持原样）</option>
+        <option value="first">使用第 1 条启用规则兜底</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let state = {
+      config: null,
+      runtime: null,
+      bundledImages: [],
+    };
+    const thumbCache = new Map();
+    let saveTimer = null;
+
+    async function postApi(route, payload = {}) {
+      const res = await fetch(route, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      return await res.json();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function scheduleSave(immediate = false) {
+      clearTimeout(saveTimer);
+      const run = async () => {
+        if (!state.config) return;
+        const res = await postApi('/api/save-config', { config: state.config });
+        if (res && res.ok) {
+          state.config = res.config;
+          showToast('已保存并实时生效');
+        }
+      };
+      if (immediate) void run();
+      else saveTimer = setTimeout(run, 180);
+    }
+
+    async function loadThumbnail(img, el) {
+      if (!img) {
+        el.style.backgroundImage = '';
+        el.textContent = '无图片';
+        return;
+      }
+      const style = state.config && state.config.backgroundStyle === 'background' ? 'background' : 'skin';
+      const key = `${style}:${img.type}:${img.path}`;
+      if (thumbCache.has(key)) {
+        el.style.backgroundImage = `url("${thumbCache.get(key)}")`;
+        el.textContent = '';
+        return;
+      }
+      el.textContent = '加载中';
+      const res = await postApi('/api/thumbnail', { image: img, backgroundStyle: style });
+      if (res && res.ok && res.src) {
+        thumbCache.set(key, res.src);
+        el.style.backgroundImage = `url("${res.src}")`;
+        el.textContent = '';
+      } else {
+        el.style.backgroundImage = '';
+        el.textContent = '未找到';
+      }
+    }
+
+    function renderRuntime() {
+      const rt = state.runtime || {};
+      const badge = document.getElementById('cdpBadge');
+      if (rt.preloadConnected) {
+        badge.textContent = `原生引擎已连接 (${rt.pageCount || 1})`;
+        badge.className = 'badge ok';
+      } else if (rt.cdpConnected) {
+        badge.textContent = `CDP 已连接 (${rt.pageCount || 1})`;
+        badge.className = 'badge ok';
+      } else {
+        badge.textContent = '未注入窗口（请运行 install-windows.bat）';
+        badge.className = 'badge warn';
+      }
+      document.getElementById('activeModelVal').textContent = rt.activeModel || '未检测到模型选择器';
+      if (rt.matchedRuleName) {
+        const suffix = rt.matchedBy === 'preview'
+          ? '（预览中）'
+          : rt.matchedKeyword
+            ? `（命中: ${rt.matchedKeyword}）`
+            : `（${rt.matchedBy}）`;
+        document.getElementById('matchedRuleVal').textContent = `${rt.matchedRuleName} ${suffix}`;
+      } else {
+        document.getElementById('matchedRuleVal').textContent = '未命中（默认背景）';
+      }
+      const exitBtn = document.getElementById('exitPreviewBtn');
+      exitBtn.style.display = state.config && state.config.previewRuleId ? 'inline-block' : 'none';
+    }
+
+    function renderGlobalControls() {
+      const cfg = state.config;
+      if (!cfg) return;
+      const isPureBg = cfg.backgroundStyle === 'background';
+      const styleBadge = document.getElementById('styleBadge');
+      const toggleBgBtn = document.getElementById('toggleBgStyleBtn');
+      if (styleBadge) {
+        styleBadge.textContent = isPureBg ? '纯背景版（渐变 + 文字）' : '角色立绘版';
+        styleBadge.className = isPureBg ? 'badge ok' : 'badge';
+      }
+      if (toggleBgBtn) {
+        toggleBgBtn.textContent = isPureBg ? '一键切回立绘版' : '一键切换纯背景版';
+      }
+      document.getElementById('enabledToggle').checked = cfg.enabled !== false;
+      document.getElementById('opacityRange').value = cfg.opacity;
+      document.getElementById('opacityVal').textContent = `${Math.round(cfg.opacity * 100)}%`;
+      document.getElementById('scrimRange').value = cfg.scrimOpacity;
+      document.getElementById('scrimVal').textContent = `${Math.round(cfg.scrimOpacity * 100)}%`;
+      document.getElementById('blurRange').value = cfg.blur;
+      document.getElementById('blurVal').textContent = `${cfg.blur}px`;
+      document.getElementById('brightnessRange').value = cfg.brightness;
+      document.getElementById('brightnessVal').textContent = `${Math.round(cfg.brightness * 100)}%`;
+      document.getElementById('fitSelect').value = cfg.fit || 'cover';
+      document.getElementById('transitionSelect').value = cfg.transition || 'fade';
+      document.getElementById('layerModeSelect').value = cfg.layerMode || 'backdrop';
+      document.getElementById('fallbackSelect').value = cfg.fallbackMode || 'none';
+    }
+
+    function renderRules() {
+      const listEl = document.getElementById('rulesList');
+      listEl.innerHTML = '';
+      const cfg = state.config;
+      if (!cfg) return;
+      const rt = state.runtime || {};
+
+      cfg.rules.forEach((rule, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rule-card';
+        if (cfg.previewRuleId && cfg.previewRuleId === rule.id) card.classList.add('is-preview');
+        else if (rt.matchedRuleId && rt.matchedRuleId === rule.id) card.classList.add('is-matched');
+
+        const head = document.createElement('div');
+        head.className = 'rule-head';
+
+        const enableCb = document.createElement('input');
+        enableCb.type = 'checkbox';
+        enableCb.checked = rule.enabled !== false;
+        enableCb.title = '启用/禁用该规则';
+        enableCb.onchange = () => {
+          rule.enabled = enableCb.checked;
+          scheduleSave(true);
+        };
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.value = rule.name || '';
+        nameInput.placeholder = '规则名称';
+        nameInput.oninput = () => {
+          rule.name = nameInput.value;
+          scheduleSave(false);
+        };
+
+        const upBtn = document.createElement('button');
+        upBtn.className = 'small';
+        upBtn.textContent = '↑';
+        upBtn.title = '上移（提高优先级）';
+        upBtn.disabled = idx === 0;
+        upBtn.onclick = () => {
+          const [item] = cfg.rules.splice(idx, 1);
+          cfg.rules.splice(idx - 1, 0, item);
+          renderRules();
+          scheduleSave(true);
+        };
+
+        const downBtn = document.createElement('button');
+        downBtn.className = 'small';
+        downBtn.textContent = '↓';
+        downBtn.title = '下移';
+        downBtn.disabled = idx === cfg.rules.length - 1;
+        downBtn.onclick = () => {
+          const [item] = cfg.rules.splice(idx, 1);
+          cfg.rules.splice(idx + 1, 0, item);
+          renderRules();
+          scheduleSave(true);
+        };
+
+        const previewBtn = document.createElement('button');
+        previewBtn.className = 'small';
+        previewBtn.textContent = cfg.previewRuleId === rule.id ? '预览中' : '预览';
+        previewBtn.onclick = () => {
+          cfg.previewRuleId = cfg.previewRuleId === rule.id ? '' : rule.id;
+          renderRuntime();
+          renderRules();
+          scheduleSave(true);
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'small danger';
+        delBtn.textContent = '删除';
+        delBtn.onclick = () => {
+          cfg.rules.splice(idx, 1);
+          if (cfg.previewRuleId === rule.id) cfg.previewRuleId = '';
+          renderRules();
+          renderRuntime();
+          scheduleSave(true);
+        };
+
+        head.append(enableCb, nameInput, upBtn, downBtn, previewBtn, delBtn);
+
+        const body = document.createElement('div');
+        body.className = 'rule-body';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'thumb';
+        const currentImg = Array.isArray(rule.images) && rule.images[0] ? rule.images[0] : null;
+        void loadThumbnail(currentImg, thumb);
+
+        const stack = document.createElement('div');
+        stack.className = 'field-stack';
+
+        const kwRow = document.createElement('div');
+        kwRow.className = 'inline-actions';
+        const kwInput = document.createElement('input');
+        kwInput.type = 'text';
+        kwInput.style.flex = '1';
+        kwInput.value = Array.isArray(rule.keywords) ? rule.keywords.join(', ') : '';
+        kwInput.placeholder = '模型关键词（如 Neon, Flash）';
+        kwInput.oninput = () => {
+          rule.keywords = kwInput.value.split(/[,;\n\r，；]+/).map((s) => s.trim()).filter(Boolean);
+          scheduleSave(false);
+        };
+
+        const modeSel = document.createElement('select');
+        modeSel.innerHTML = '<option value="substring">包含</option><option value="regex">正则</option>';
+        modeSel.value = rule.matchMode === 'regex' ? 'regex' : 'substring';
+        modeSel.onchange = () => {
+          rule.matchMode = modeSel.value;
+          scheduleSave(true);
+        };
+        kwRow.append(kwInput, modeSel);
+
+        const imgRow = document.createElement('div');
+        imgRow.className = 'inline-actions';
+
+        const uploadInput = document.createElement('input');
+        uploadInput.type = 'file';
+        uploadInput.accept = 'image/*';
+        uploadInput.style.display = 'none';
+        uploadInput.onchange = async () => {
+          const file = uploadInput.files && uploadInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const res = await postApi('/api/upload-image', {
+              filename: file.name,
+              dataBase64: String(reader.result || ''),
+            });
+            if (res && res.ok && res.image) {
+              rule.images = [res.image];
+              renderRules();
+              scheduleSave(true);
+            } else {
+              showToast(`上传失败: ${res?.error || '未知错误'}`);
+            }
+          };
+          reader.readAsDataURL(file);
+        };
+
+        const uploadBtn = document.createElement('button');
+        uploadBtn.className = 'small';
+        uploadBtn.textContent = '上传本地图片';
+        uploadBtn.onclick = () => uploadInput.click();
+
+        const bundledSel = document.createElement('select');
+        bundledSel.style.maxWidth = '135px';
+        bundledSel.innerHTML = '<option value="">选择内置图...</option>' +
+          state.bundledImages.map((b) => `<option value="${b.path}">${b.label}</option>`).join('');
+        if (currentImg && currentImg.type === 'bundled') {
+          bundledSel.value = currentImg.path;
+        }
+        bundledSel.onchange = () => {
+          if (!bundledSel.value) return;
+          rule.images = [{
+            id: `bundled-${Date.now().toString(36)}`,
+            type: 'bundled',
+            path: bundledSel.value,
+            label: bundledSel.value,
+          }];
+          renderRules();
+          scheduleSave(true);
+        };
+
+        const urlBtn = document.createElement('button');
+        urlBtn.className = 'small';
+        urlBtn.textContent = '图片链接/路径';
+        urlBtn.onclick = () => {
+          const cur = currentImg ? currentImg.path : '';
+          const val = window.prompt('输入图片 https:// 链接，或本机绝对路径（如 D:\\wallpapers\\bg.png）：', cur);
+          if (val === null) return;
+          const trimmed = val.trim();
+          if (!trimmed) {
+            rule.images = [];
+          } else if (/^(?:https?:|data:image\/)/i.test(trimmed)) {
+            rule.images = [{ id: `url-${Date.now().toString(36)}`, type: 'url', path: trimmed, label: trimmed }];
+          } else {
+            rule.images = [{ id: `file-${Date.now().toString(36)}`, type: 'file', path: trimmed, label: trimmed }];
+          }
+          renderRules();
+          scheduleSave(true);
+        };
+
+        imgRow.append(uploadInput, uploadBtn, bundledSel, urlBtn);
+
+        const imgLabel = document.createElement('div');
+        imgLabel.className = 'hint';
+        imgLabel.textContent = currentImg ? `当前图片：${currentImg.label || currentImg.path}` : '当前未设置图片';
+
+        stack.append(kwRow, imgRow, imgLabel);
+        body.append(thumb, stack);
+        card.append(head, body);
+        listEl.appendChild(card);
+      });
+    }
+
+    function bindGlobalEvents() {
+      document.getElementById('enabledToggle').onchange = (e) => {
+        state.config.enabled = e.target.checked;
+        scheduleSave(true);
+      };
+      document.getElementById('toggleBgStyleBtn').onclick = () => {
+        if (!state.config) return;
+        const nextStyle = state.config.backgroundStyle === 'background' ? 'skin' : 'background';
+        state.config.backgroundStyle = nextStyle;
+        renderGlobalControls();
+        renderRules();
+        scheduleSave(true);
+        showToast(nextStyle === 'background' ? '已切换为纯背景版' : '已切回角色立绘版');
+      };
+      const bindRange = (id, key, fmt) => {
+        const el = document.getElementById(id);
+        el.oninput = () => {
+          state.config[key] = Number(el.value);
+          document.getElementById(id.replace('Range', 'Val')).textContent = fmt(state.config[key]);
+          scheduleSave(false);
+        };
+      };
+      bindRange('opacityRange', 'opacity', (v) => `${Math.round(v * 100)}%`);
+      bindRange('scrimRange', 'scrimOpacity', (v) => `${Math.round(v * 100)}%`);
+      bindRange('blurRange', 'blur', (v) => `${v}px`);
+      bindRange('brightnessRange', 'brightness', (v) => `${Math.round(v * 100)}%`);
+
+      const bindSelect = (id, key) => {
+        const el = document.getElementById(id);
+        el.onchange = () => {
+          state.config[key] = el.value;
+          scheduleSave(true);
+        };
+      };
+      bindSelect('fitSelect', 'fit');
+      bindSelect('transitionSelect', 'transition');
+      bindSelect('layerModeSelect', 'layerMode');
+      bindSelect('fallbackSelect', 'fallbackMode');
+
+      document.getElementById('addRuleBtn').onclick = () => {
+        state.config.rules.push({
+          id: `rule-${Date.now().toString(36)}`,
+          name: '新模型规则',
+          enabled: true,
+          matchMode: 'substring',
+          keywords: [],
+          images: [],
+          opacity: null,
+          blur: null,
+          brightness: null,
+          fit: null,
+          position: null,
+        });
+        renderRules();
+        scheduleSave(true);
+      };
+
+      document.getElementById('exitPreviewBtn').onclick = () => {
+        state.config.previewRuleId = '';
+        renderRuntime();
+        renderRules();
+        scheduleSave(true);
+      };
+
+      document.getElementById('resetBtn').onclick = async () => {
+        if (!window.confirm('确定恢复默认规则和外观设置吗？（不会删除已上传的自定义图片文件）')) return;
+        const res = await postApi('/api/reset-config');
+        if (res && res.ok) {
+          state.config = res.config;
+          renderGlobalControls();
+          renderRules();
+          renderRuntime();
+          showToast('已恢复默认设置');
+        }
+      };
+    }
+
+    async function refreshState(full = false) {
+      try {
+        const res = await postApi('/api/state');
+        if (!res || !res.ok) return;
+        state.runtime = res.runtime;
+        state.bundledImages = res.bundledImages || [];
+        if (full || !state.config) {
+          state.config = res.config;
+          renderGlobalControls();
+          renderRules();
+        }
+        renderRuntime();
+      } catch {}
+    }
+
+    bindGlobalEvents();
+    void refreshState(true);
+    setInterval(() => void refreshState(false), 2500);
+  </script>
+</body>
+</html>

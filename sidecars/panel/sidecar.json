@@ -1,0 +1,18 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "Which Gemi",
+  "description": "配置按模型名称关键词自动切换 Antigravity 背景壁纸的规则、自定义本地图片与透明度/模糊等外观参数。",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "Which Gemi",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Which Gemi 背景设置"
+      }
+    ]
+  }
+}
